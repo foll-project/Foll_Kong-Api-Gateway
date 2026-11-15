@@ -1,0 +1,14 @@
+# Local smoke-test output
+scripts/.smoke-logs/
+
+# Local overrides and secrets
+.env
+.env.*
+!.env.example
+
+# IDE/OS files and logs
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

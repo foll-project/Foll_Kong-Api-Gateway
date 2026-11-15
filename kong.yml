@@ -1,0 +1,100 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: iam-service
+    url: http://host.docker.internal:5047
+    connect_timeout: 5000
+    read_timeout: 30000
+    write_timeout: 30000
+    retries: 0
+    routes:
+      - name: iam-route
+        paths: [/api/iam]
+        strip_path: false
+        preserve_host: true
+        protocols: [http, https]
+
+  - name: care-service
+    url: http://host.docker.internal:5245
+    connect_timeout: 5000
+    read_timeout: 30000
+    write_timeout: 30000
+    retries: 0
+    routes:
+      - name: care-route
+        paths: [/api/care, /api/patients]
+        strip_path: false
+        preserve_host: true
+        protocols: [http, https]
+
+  - name: devices-service
+    url: http://host.docker.internal:5256
+    connect_timeout: 5000
+    read_timeout: 30000
+    write_timeout: 30000
+    retries: 0
+    routes:
+      - name: devices-route
+        paths: [/api/devices, /api/device-managment/debug]
+        strip_path: false
+        preserve_host: true
+        protocols: [http, https]
+
+  - name: emergency-service
+    url: http://host.docker.internal:5255
+    connect_timeout: 5000
+    read_timeout: 30000
+    write_timeout: 30000
+    retries: 0
+    routes:
+      - name: emergency-incidents-route
+        paths: [/api/emergency/incidents]
+        strip_path: false
+        preserve_host: true
+        protocols: [http, https]
+
+  - name: notifications-service
+    url: http://host.docker.internal:5257
+    connect_timeout: 5000
+    read_timeout: 120000
+    write_timeout: 120000
+    retries: 0
+    routes:
+      - name: notifications-route
+        paths: [/api/notifications]
+        strip_path: false
+        preserve_host: true
+        protocols: [http, https]
+      - name: emergency-public-location-route
+        paths: [/api/emergency/public-location]
+        strip_path: false
+        preserve_host: true
+        protocols: [http, https]
+      - name: notifications-hub-route
+        paths: [/hubs/notifications]
+        strip_path: false
+        preserve_host: true
+        protocols: [http, https]
+        request_buffering: false
+        response_buffering: false
+
+# Path-based routes also match browser OPTIONS requests. Services validate JWTs.
+# Internal HTTP contracts and infrastructure/admin endpoints have no public route.
+plugins:
+  - name: cors
+    config:
+      origins:
+        - http://localhost:5173
+        - http://127.0.0.1:5173
+        - http://localhost:3000
+        - http://127.0.0.1:3000
+        - http://localhost:4200
+        - http://127.0.0.1:4200
+        - https://foll-frontend.vercel.app
+      methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD]
+      headers: [Authorization, Content-Type, Accept, Origin, X-Requested-With, X-SignalR-User-Agent]
+      exposed_headers: [Location]
+      credentials: true
+      max_age: 3600
+      preflight_continue: false
