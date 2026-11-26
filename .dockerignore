@@ -1,0 +1,5 @@
+.git
+scripts/
+*.md
+docker-compose.yml
+.gitignore
