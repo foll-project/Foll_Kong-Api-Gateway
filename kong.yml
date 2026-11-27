@@ -3,7 +3,7 @@ _transform: true
 
 services:
   - name: iam-service
-    url: http://host.docker.internal:5047
+    url: https://foll-iam-534575919819.us-central1.run.app
     connect_timeout: 5000
     read_timeout: 30000
     write_timeout: 30000
@@ -12,11 +12,11 @@ services:
       - name: iam-route
         paths: [/api/iam]
         strip_path: false
-        preserve_host: true
+        preserve_host: false
         protocols: [http, https]
 
   - name: care-service
-    url: http://host.docker.internal:5245
+    url: https://foll-care-534575919819.us-central1.run.app
     connect_timeout: 5000
     read_timeout: 30000
     write_timeout: 30000
@@ -25,7 +25,7 @@ services:
       - name: care-route
         paths: [/api/care, /api/patients]
         strip_path: false
-        preserve_host: true
+        preserve_host: false
         protocols: [http, https]
 
   - name: devices-service
