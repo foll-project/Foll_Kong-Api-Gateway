@@ -29,7 +29,7 @@ services:
         protocols: [http, https]
 
   - name: devices-service
-    url: http://host.docker.internal:5256
+    url: https://foll-device-534575919819.us-central1.run.app
     connect_timeout: 5000
     read_timeout: 30000
     write_timeout: 30000
@@ -38,7 +38,7 @@ services:
       - name: devices-route
         paths: [/api/devices, /api/device-managment/debug]
         strip_path: false
-        preserve_host: true
+        preserve_host: false
         protocols: [http, https]
 
   - name: emergency-service
@@ -55,7 +55,7 @@ services:
         protocols: [http, https]
 
   - name: notifications-service
-    url: http://host.docker.internal:5257
+    url: https://foll-notifications-534575919819.us-central1.run.app
     connect_timeout: 5000
     read_timeout: 120000
     write_timeout: 120000
@@ -64,17 +64,17 @@ services:
       - name: notifications-route
         paths: [/api/notifications]
         strip_path: false
-        preserve_host: true
+        preserve_host: false
         protocols: [http, https]
       - name: emergency-public-location-route
         paths: [/api/emergency/public-location]
         strip_path: false
-        preserve_host: true
+        preserve_host: false
         protocols: [http, https]
       - name: notifications-hub-route
         paths: [/hubs/notifications]
         strip_path: false
-        preserve_host: true
+        preserve_host: false
         protocols: [http, https]
         request_buffering: false
         response_buffering: false
