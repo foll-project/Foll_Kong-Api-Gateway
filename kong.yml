@@ -42,7 +42,7 @@ services:
         protocols: [http, https]
 
   - name: emergency-service
-    url: http://host.docker.internal:5255
+    url: https://foll-emergency-534575919819.us-central1.run.app
     connect_timeout: 5000
     read_timeout: 30000
     write_timeout: 30000
@@ -51,7 +51,7 @@ services:
       - name: emergency-incidents-route
         paths: [/api/emergency/incidents]
         strip_path: false
-        preserve_host: true
+        preserve_host: false
         protocols: [http, https]
 
   - name: notifications-service
